@@ -3,7 +3,7 @@
   "panel": "diabetes",
   "template": "cards",
   "lab": "Test Health Labs",
-  "collected": "17 Mar 2026",
+  "collected": "25 Mar 2026",
   "pdf": "samples/pdf/r23_diabetes_cards.pdf",
   "image": "samples/images/r23_diabetes_cards.jpg",
   "image_degradation_level": 3,

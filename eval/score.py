@@ -75,16 +75,21 @@ def score_report(truth: dict, pred: dict | None) -> dict:
             misses.append(
                 f"{t['name']}: range {p.get('ref_low')}-{p.get('ref_high')} != {t['ref_low']}-{t['ref_high']}"
             )
-        try:
-            ps = status(
-                float(p["value"]),
-                p.get("ref_low"),
-                p.get("ref_high"),
-                bool(p.get("ref_low_strict", False)),
-                bool(p.get("ref_high_strict", False)),
-            )
-        except (KeyError, TypeError, ValueError):
-            ps = "unknown"
+        # Use the extractor's own status if it reports one, so the production
+        # status code is what gets tested. Otherwise compute it here.
+        if p.get("status"):
+            ps = p["status"]
+        else:
+            try:
+                ps = status(
+                    float(p["value"]),
+                    p.get("ref_low"),
+                    p.get("ref_high"),
+                    bool(p.get("ref_low_strict", False)),
+                    bool(p.get("ref_high_strict", False)),
+                )
+            except (KeyError, TypeError, ValueError):
+                ps = "unknown"
         if ps == t["status"]:
             hits["status"] += 1
         else:

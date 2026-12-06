@@ -87,13 +87,20 @@ def fmt(v: float, dec: int) -> str:
     return f"{v:.{dec}f}"
 
 
-def range_text(low, high, dec, low_strict, high_strict, rng: random.Random) -> str:
+def range_text(low, high, dec, rng: random.Random) -> tuple[str, bool, bool]:
+    """Return (printed text, low_strict, high_strict).
+
+    Strictness follows the printed wording: 'a - b' and 'up to x' include the
+    bound; '< x' and '> x' exclude it.
+    """
     if low is not None and high is not None:
         a, b = fmt(low, dec), fmt(high, dec)
-        return rng.choice([f"{a} - {b}", f"{a}-{b}", f"{a} to {b}"])
+        return rng.choice([f"{a} - {b}", f"{a}-{b}", f"{a} to {b}"]), False, False
     if high is not None:
-        return rng.choice([f"< {fmt(high, dec)}", f"up to {fmt(high, dec)}"]) if high_strict else f"< {fmt(high, dec)}"
-    return f"> {fmt(low, dec)}"
+        if rng.random() < 0.5:
+            return f"< {fmt(high, dec)}", False, True
+        return f"up to {fmt(high, dec)}", False, False
+    return f"> {fmt(low, dec)}", True, False
 
 
 def make_value(low, high, dec, want_out: bool, rng: random.Random) -> float:
@@ -120,9 +127,10 @@ def make_value(low, high, dec, want_out: bool, rng: random.Random) -> float:
 
 def build_results(panel: str, rng: random.Random, template: str) -> list[dict]:
     out = []
-    for name, unit, low, high, dec, ls, hs in PANELS[panel]:
+    for name, unit, low, high, dec, _ls, _hs in PANELS[panel]:
         # Roughly one result in three is outside the printed range.
         v = make_value(low, high, dec, rng.random() < 0.34, rng)
+        ref_text, ls, hs = range_text(low, high, dec, rng)
         st = status(v, low, high, ls, hs)
         if template == "table":
             printed = {"high": "H", "low": "L"}.get(st, "")
@@ -142,7 +150,7 @@ def build_results(panel: str, rng: random.Random, template: str) -> list[dict]:
                 "ref_high": high,
                 "ref_low_strict": ls,
                 "ref_high_strict": hs,
-                "ref_text": range_text(low, high, dec, ls, hs, rng),
+                "ref_text": ref_text,
                 "status": st,
                 "printed_flag": printed or None,
             }

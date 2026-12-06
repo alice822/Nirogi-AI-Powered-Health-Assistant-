@@ -42,8 +42,8 @@
       "ref_low": null,
       "ref_high": 140,
       "ref_low_strict": false,
-      "ref_high_strict": true,
-      "ref_text": "< 140",
+      "ref_high_strict": false,
+      "ref_text": "up to 140",
       "status": "high",
       "printed_flag": "H"
     }

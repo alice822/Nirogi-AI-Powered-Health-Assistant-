@@ -3,15 +3,15 @@
   "panel": "lipid",
   "template": "cards",
   "lab": "Test Health Labs",
-  "collected": "07 Aug 2026",
+  "collected": "21 Aug 2026",
   "pdf": "samples/pdf/r07_lipid_cards.pdf",
   "image": "samples/images/r07_lipid_cards.jpg",
   "image_degradation_level": 2,
   "results": [
     {
       "name": "Total Cholesterol",
-      "value": 252.0,
-      "value_text": "252",
+      "value": 279.0,
+      "value_text": "279",
       "unit": "mg/dL",
       "ref_low": null,
       "ref_high": 200,
@@ -23,21 +23,21 @@
     },
     {
       "name": "LDL Cholesterol",
-      "value": 124.0,
-      "value_text": "124",
+      "value": 109.0,
+      "value_text": "109",
       "unit": "mg/dL",
       "ref_low": null,
       "ref_high": 100,
       "ref_low_strict": false,
-      "ref_high_strict": true,
+      "ref_high_strict": false,
       "ref_text": "up to 100",
       "status": "high",
       "printed_flag": "*"
     },
     {
       "name": "HDL Cholesterol",
-      "value": 46.0,
-      "value_text": "46",
+      "value": 71.0,
+      "value_text": "71",
       "unit": "mg/dL",
       "ref_low": 40,
       "ref_high": null,
@@ -49,16 +49,16 @@
     },
     {
       "name": "Triglycerides",
-      "value": 165.0,
-      "value_text": "165",
+      "value": 80.0,
+      "value_text": "80",
       "unit": "mg/dL",
       "ref_low": null,
       "ref_high": 150,
       "ref_low_strict": false,
       "ref_high_strict": true,
-      "ref_text": "up to 150",
-      "status": "high",
-      "printed_flag": "*"
+      "ref_text": "< 150",
+      "status": "in_range",
+      "printed_flag": null
     }
   ]
 }

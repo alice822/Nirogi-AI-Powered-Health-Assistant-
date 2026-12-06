@@ -37,6 +37,21 @@ npm run dev
 cd api && source .venv/bin/activate && pytest
 ```
 
+## Extraction pipeline
+
+```bash
+# extract one digital PDF to JSON
+api/.venv/bin/python -m pipeline eval/samples/pdf/r01_cbc_table.pdf
+
+# score the extractor on the evaluation set
+api/.venv/bin/python -m pipeline.run_eval --show-misses
+
+# pipeline tests
+api/.venv/bin/python -m pytest pipeline -q
+```
+
+Status: reads digital PDFs (text layer). Photos and scans return `needs_ocr` until the OCR step is built.
+
 ## Rules for this repo
 
 - Never commit real patient documents. Use public samples or documents you have consent to use. `eval/private/` is git-ignored for those.

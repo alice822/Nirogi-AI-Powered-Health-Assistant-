@@ -43,7 +43,7 @@
       "ref_high": 140,
       "ref_low_strict": false,
       "ref_high_strict": true,
-      "ref_text": "up to 140",
+      "ref_text": "< 140",
       "status": "high",
       "printed_flag": "HIGH"
     }

@@ -1,0 +1,51 @@
+{
+  "id": "r22_diabetes_compact",
+  "panel": "diabetes",
+  "template": "compact",
+  "lab": "Demo Clinical Laboratory",
+  "collected": "11 Nov 2026",
+  "pdf": "samples/pdf/r22_diabetes_compact.pdf",
+  "image": "samples/images/r22_diabetes_compact.jpg",
+  "image_degradation_level": 2,
+  "results": [
+    {
+      "name": "HbA1c",
+      "value": 5.3,
+      "value_text": "5.3",
+      "unit": "%",
+      "ref_low": 4.0,
+      "ref_high": 5.6,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "4.0 to 5.6",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Glucose (Fasting)",
+      "value": 66.0,
+      "value_text": "66",
+      "unit": "mg/dL",
+      "ref_low": 70,
+      "ref_high": 99,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "70 - 99",
+      "status": "low",
+      "printed_flag": "LOW"
+    },
+    {
+      "name": "Glucose (Post-meal 2h)",
+      "value": 157.0,
+      "value_text": "157",
+      "unit": "mg/dL",
+      "ref_low": null,
+      "ref_high": 140,
+      "ref_low_strict": false,
+      "ref_high_strict": true,
+      "ref_text": "up to 140",
+      "status": "high",
+      "printed_flag": "HIGH"
+    }
+  ]
+}

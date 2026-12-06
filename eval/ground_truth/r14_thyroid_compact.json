@@ -1,0 +1,51 @@
+{
+  "id": "r14_thyroid_compact",
+  "panel": "thyroid",
+  "template": "compact",
+  "lab": "Sample Diagnostics Lab",
+  "collected": "12 Aug 2026",
+  "pdf": "samples/pdf/r14_thyroid_compact.pdf",
+  "image": "samples/images/r14_thyroid_compact.jpg",
+  "image_degradation_level": 3,
+  "results": [
+    {
+      "name": "TSH",
+      "value": 3.11,
+      "value_text": "3.11",
+      "unit": "mIU/L",
+      "ref_low": 0.4,
+      "ref_high": 4.0,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "0.40 to 4.00",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Free T4",
+      "value": 1.63,
+      "value_text": "1.63",
+      "unit": "ng/dL",
+      "ref_low": 0.8,
+      "ref_high": 1.8,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "0.80 to 1.80",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Free T3",
+      "value": 1.9,
+      "value_text": "1.9",
+      "unit": "pg/mL",
+      "ref_low": 2.3,
+      "ref_high": 4.2,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "2.3 - 4.2",
+      "status": "low",
+      "printed_flag": "LOW"
+    }
+  ]
+}

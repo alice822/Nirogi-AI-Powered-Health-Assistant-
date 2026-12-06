@@ -1,0 +1,64 @@
+{
+  "id": "r05_lipid_table",
+  "panel": "lipid",
+  "template": "table",
+  "lab": "Example Pathology Centre",
+  "collected": "14 May 2026",
+  "pdf": "samples/pdf/r05_lipid_table.pdf",
+  "image": "samples/images/r05_lipid_table.jpg",
+  "image_degradation_level": 3,
+  "results": [
+    {
+      "name": "Total Cholesterol",
+      "value": 133.0,
+      "value_text": "133",
+      "unit": "mg/dL",
+      "ref_low": null,
+      "ref_high": 200,
+      "ref_low_strict": false,
+      "ref_high_strict": true,
+      "ref_text": "< 200",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "LDL Cholesterol",
+      "value": 110.0,
+      "value_text": "110",
+      "unit": "mg/dL",
+      "ref_low": null,
+      "ref_high": 100,
+      "ref_low_strict": false,
+      "ref_high_strict": true,
+      "ref_text": "< 100",
+      "status": "high",
+      "printed_flag": "H"
+    },
+    {
+      "name": "HDL Cholesterol",
+      "value": 31.0,
+      "value_text": "31",
+      "unit": "mg/dL",
+      "ref_low": 40,
+      "ref_high": null,
+      "ref_low_strict": true,
+      "ref_high_strict": false,
+      "ref_text": "> 40",
+      "status": "low",
+      "printed_flag": "L"
+    },
+    {
+      "name": "Triglycerides",
+      "value": 186.0,
+      "value_text": "186",
+      "unit": "mg/dL",
+      "ref_low": null,
+      "ref_high": 150,
+      "ref_low_strict": false,
+      "ref_high_strict": true,
+      "ref_text": "up to 150",
+      "status": "high",
+      "printed_flag": "H"
+    }
+  ]
+}

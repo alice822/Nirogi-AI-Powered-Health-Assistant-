@@ -1,0 +1,103 @@
+{
+  "id": "r04_cbc_reorder",
+  "panel": "cbc",
+  "template": "reorder",
+  "lab": "Test Health Labs",
+  "collected": "24 May 2026",
+  "pdf": "samples/pdf/r04_cbc_reorder.pdf",
+  "image": "samples/images/r04_cbc_reorder.jpg",
+  "image_degradation_level": 2,
+  "results": [
+    {
+      "name": "Hemoglobin",
+      "value": 15.1,
+      "value_text": "15.1",
+      "unit": "g/dL",
+      "ref_low": 12.0,
+      "ref_high": 15.5,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "12.0-15.5",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "RBC Count",
+      "value": 7.07,
+      "value_text": "7.07",
+      "unit": "10^12/L",
+      "ref_low": 4.0,
+      "ref_high": 5.2,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "4.00-5.20",
+      "status": "high",
+      "printed_flag": "bold"
+    },
+    {
+      "name": "WBC Count",
+      "value": 12.9,
+      "value_text": "12.9",
+      "unit": "10^9/L",
+      "ref_low": 4.0,
+      "ref_high": 11.0,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "4.0 to 11.0",
+      "status": "high",
+      "printed_flag": "bold"
+    },
+    {
+      "name": "Platelets",
+      "value": 116.0,
+      "value_text": "116",
+      "unit": "10^9/L",
+      "ref_low": 150,
+      "ref_high": 400,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "150-400",
+      "status": "low",
+      "printed_flag": "bold"
+    },
+    {
+      "name": "Hematocrit",
+      "value": 29.2,
+      "value_text": "29.2",
+      "unit": "%",
+      "ref_low": 36.0,
+      "ref_high": 46.0,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "36.0-46.0",
+      "status": "low",
+      "printed_flag": "bold"
+    },
+    {
+      "name": "MCV",
+      "value": 119.1,
+      "value_text": "119.1",
+      "unit": "fL",
+      "ref_low": 80.0,
+      "ref_high": 100.0,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "80.0-100.0",
+      "status": "high",
+      "printed_flag": "bold"
+    },
+    {
+      "name": "MCH",
+      "value": 31.5,
+      "value_text": "31.5",
+      "unit": "pg",
+      "ref_low": 27.0,
+      "ref_high": 33.0,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "27.0 to 33.0",
+      "status": "in_range",
+      "printed_flag": null
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "r23_diabetes_cards",
+  "panel": "diabetes",
+  "template": "cards",
+  "lab": "Test Health Labs",
+  "collected": "17 Mar 2026",
+  "pdf": "samples/pdf/r23_diabetes_cards.pdf",
+  "image": "samples/images/r23_diabetes_cards.jpg",
+  "image_degradation_level": 3,
+  "results": [
+    {
+      "name": "HbA1c",
+      "value": 3.1,
+      "value_text": "3.1",
+      "unit": "%",
+      "ref_low": 4.0,
+      "ref_high": 5.6,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "4.0 - 5.6",
+      "status": "low",
+      "printed_flag": "*"
+    },
+    {
+      "name": "Glucose (Fasting)",
+      "value": 74.0,
+      "value_text": "74",
+      "unit": "mg/dL",
+      "ref_low": 70,
+      "ref_high": 99,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "70 - 99",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Glucose (Post-meal 2h)",
+      "value": 103.0,
+      "value_text": "103",
+      "unit": "mg/dL",
+      "ref_low": null,
+      "ref_high": 140,
+      "ref_low_strict": false,
+      "ref_high_strict": true,
+      "ref_text": "< 140",
+      "status": "in_range",
+      "printed_flag": null
+    }
+  ]
+}

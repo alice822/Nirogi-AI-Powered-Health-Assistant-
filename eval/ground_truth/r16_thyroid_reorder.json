@@ -1,0 +1,51 @@
+{
+  "id": "r16_thyroid_reorder",
+  "panel": "thyroid",
+  "template": "reorder",
+  "lab": "Demo Clinical Laboratory",
+  "collected": "16 Jan 2026",
+  "pdf": "samples/pdf/r16_thyroid_reorder.pdf",
+  "image": "samples/images/r16_thyroid_reorder.jpg",
+  "image_degradation_level": 2,
+  "results": [
+    {
+      "name": "TSH",
+      "value": 0.92,
+      "value_text": "0.92",
+      "unit": "mIU/L",
+      "ref_low": 0.4,
+      "ref_high": 4.0,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "0.40 - 4.00",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Free T4",
+      "value": 0.67,
+      "value_text": "0.67",
+      "unit": "ng/dL",
+      "ref_low": 0.8,
+      "ref_high": 1.8,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "0.80 to 1.80",
+      "status": "low",
+      "printed_flag": "bold"
+    },
+    {
+      "name": "Free T3",
+      "value": 1.9,
+      "value_text": "1.9",
+      "unit": "pg/mL",
+      "ref_low": 2.3,
+      "ref_high": 4.2,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "2.3 to 4.2",
+      "status": "low",
+      "printed_flag": "bold"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "r09_metabolic_table",
+  "panel": "metabolic",
+  "template": "table",
+  "lab": "Demo Clinical Laboratory",
+  "collected": "07 Nov 2026",
+  "pdf": "samples/pdf/r09_metabolic_table.pdf",
+  "image": "samples/images/r09_metabolic_table.jpg",
+  "image_degradation_level": 1,
+  "results": [
+    {
+      "name": "Glucose (Fasting)",
+      "value": 89.0,
+      "value_text": "89",
+      "unit": "mg/dL",
+      "ref_low": 70,
+      "ref_high": 99,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "70 - 99",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Creatinine",
+      "value": 0.77,
+      "value_text": "0.77",
+      "unit": "mg/dL",
+      "ref_low": 0.6,
+      "ref_high": 1.1,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "0.60 to 1.10",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Urea Nitrogen (BUN)",
+      "value": 16.0,
+      "value_text": "16",
+      "unit": "mg/dL",
+      "ref_low": 7,
+      "ref_high": 20,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "7-20",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Sodium",
+      "value": 143.0,
+      "value_text": "143",
+      "unit": "mmol/L",
+      "ref_low": 135,
+      "ref_high": 145,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "135-145",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Potassium",
+      "value": 4.3,
+      "value_text": "4.3",
+      "unit": "mmol/L",
+      "ref_low": 3.5,
+      "ref_high": 5.1,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "3.5 to 5.1",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Calcium",
+      "value": 7.4,
+      "value_text": "7.4",
+      "unit": "mg/dL",
+      "ref_low": 8.6,
+      "ref_high": 10.2,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "8.6 - 10.2",
+      "status": "low",
+      "printed_flag": "L"
+    }
+  ]
+}

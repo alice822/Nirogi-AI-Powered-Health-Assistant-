@@ -1,0 +1,51 @@
+{
+  "id": "r13_thyroid_table",
+  "panel": "thyroid",
+  "template": "table",
+  "lab": "Test Health Labs",
+  "collected": "28 Mar 2026",
+  "pdf": "samples/pdf/r13_thyroid_table.pdf",
+  "image": "samples/images/r13_thyroid_table.jpg",
+  "image_degradation_level": 2,
+  "results": [
+    {
+      "name": "TSH",
+      "value": 1.37,
+      "value_text": "1.37",
+      "unit": "mIU/L",
+      "ref_low": 0.4,
+      "ref_high": 4.0,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "0.40-4.00",
+      "status": "in_range",
+      "printed_flag": null
+    },
+    {
+      "name": "Free T4",
+      "value": 0.72,
+      "value_text": "0.72",
+      "unit": "ng/dL",
+      "ref_low": 0.8,
+      "ref_high": 1.8,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "0.80-1.80",
+      "status": "low",
+      "printed_flag": "L"
+    },
+    {
+      "name": "Free T3",
+      "value": 5.6,
+      "value_text": "5.6",
+      "unit": "pg/mL",
+      "ref_low": 2.3,
+      "ref_high": 4.2,
+      "ref_low_strict": false,
+      "ref_high_strict": false,
+      "ref_text": "2.3 - 4.2",
+      "status": "high",
+      "printed_flag": "H"
+    }
+  ]
+}

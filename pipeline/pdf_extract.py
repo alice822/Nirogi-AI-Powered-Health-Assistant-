@@ -33,7 +33,15 @@ def page_rows(page: pymupdf.Page) -> list[tuple[str, tuple[float, float, float, 
 
 
 def extract_pdf(path: str | Path) -> Extraction:
-    doc = pymupdf.open(path)
+    return extract_pdf_bytes(Path(path).read_bytes())
+
+
+def extract_pdf_bytes(data: bytes) -> Extraction:
+    """Extract from PDF bytes. Raises ValueError if the file cannot be opened."""
+    try:
+        doc = pymupdf.open(stream=data, filetype="pdf")
+    except Exception as exc:  # PyMuPDF raises several error types
+        raise ValueError("could not open PDF") from exc
     try:
         pages = [page_rows(p) for p in doc]
     finally:

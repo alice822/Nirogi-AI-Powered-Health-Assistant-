@@ -1,0 +1,33 @@
+{
+  "_note": "DRAFT. Plain-language 'what is this test' lines. They describe what a test measures, never what a result means for a person. Needs clinician review before any public release.",
+  "reviewed": false,
+  "tests": [
+    {"names": ["Hemoglobin", "Haemoglobin", "Hb"], "what": "A protein in your red blood cells that carries oxygen from your lungs to the rest of your body."},
+    {"names": ["RBC Count", "Red Blood Cells", "RBC"], "what": "The number of red blood cells in your blood. Red blood cells carry oxygen around your body."},
+    {"names": ["WBC Count", "White Blood Cells", "WBC"], "what": "The number of white blood cells in your blood. White blood cells help your body fight infections."},
+    {"names": ["Platelets", "Platelet Count"], "what": "Small cell pieces in your blood that help it clot when you are injured."},
+    {"names": ["Hematocrit", "Haematocrit", "HCT", "PCV"], "what": "The share of your blood that is made up of red blood cells."},
+    {"names": ["MCV"], "what": "The average size of your red blood cells."},
+    {"names": ["MCH"], "what": "The average amount of hemoglobin in each of your red blood cells."},
+    {"names": ["Total Cholesterol", "Cholesterol"], "what": "The total amount of cholesterol, a fatty substance, in your blood."},
+    {"names": ["LDL Cholesterol", "LDL"], "what": "One type of cholesterol in your blood. Doctors look at it together with your other results."},
+    {"names": ["HDL Cholesterol", "HDL"], "what": "Another type of cholesterol in your blood. Doctors look at it together with your other results."},
+    {"names": ["Triglycerides"], "what": "A type of fat in your blood. Your body makes it, and it also comes from food."},
+    {"names": ["Glucose (Fasting)", "Fasting Glucose", "Glucose Fasting", "FBS"], "what": "The amount of sugar (glucose) in your blood after you have not eaten for several hours."},
+    {"names": ["Glucose (Post-meal 2h)", "Post Prandial Glucose", "PPBS"], "what": "The amount of sugar (glucose) in your blood about two hours after a meal."},
+    {"names": ["HbA1c", "Glycated Hemoglobin"], "what": "Shows your average blood sugar level over roughly the past three months."},
+    {"names": ["Creatinine"], "what": "A waste product from your muscles that your kidneys filter out of your blood."},
+    {"names": ["Urea Nitrogen (BUN)", "BUN", "Blood Urea Nitrogen", "Urea"], "what": "A waste product made when your body breaks down protein. Your kidneys filter it out of your blood."},
+    {"names": ["Sodium"], "what": "A mineral (a salt) that helps keep the fluids in your body balanced and your nerves and muscles working."},
+    {"names": ["Potassium"], "what": "A mineral that helps your nerves, muscles and heart work normally."},
+    {"names": ["Calcium"], "what": "A mineral your body needs for bones, muscles and nerves."},
+    {"names": ["TSH"], "what": "A hormone that tells your thyroid gland how much thyroid hormone to make."},
+    {"names": ["Free T4", "FT4"], "what": "A thyroid hormone. Your thyroid gland makes it to help control how your body uses energy."},
+    {"names": ["Free T3", "FT3"], "what": "Another thyroid hormone that helps control how your body uses energy."},
+    {"names": ["ALT (SGPT)", "ALT", "SGPT"], "what": "An enzyme found mostly in your liver. Doctors measure it to learn about your liver."},
+    {"names": ["AST (SGOT)", "AST", "SGOT"], "what": "An enzyme found in your liver and in other parts of the body, such as muscles."},
+    {"names": ["Alkaline Phosphatase", "ALP"], "what": "An enzyme found in your liver, bones and other tissues."},
+    {"names": ["Total Bilirubin", "Bilirubin"], "what": "A yellow substance made when old red blood cells are broken down. Your liver clears it from your blood."},
+    {"names": ["Albumin"], "what": "The main protein in your blood. Your liver makes it."}
+  ]
+}

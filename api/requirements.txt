@@ -7,3 +7,4 @@ pytest
 httpx
 pillow  # used by eval/generate_synthetic.py
 python-multipart
+cryptography

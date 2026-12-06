@@ -12,6 +12,7 @@ export interface Result {
   source: { page: number; text: string } | null
 }
 
+/** What the server returns after reading an upload. Not saved yet. */
 export interface Analysis {
   filename: string
   needs_ocr: boolean
@@ -19,9 +20,20 @@ export interface Analysis {
   results: Result[]
 }
 
-export interface SavedReport extends Analysis {
+/** A saved report, as listed. */
+export interface ReportSummary {
   id: string
   savedAt: string
+  filename: string
+  total: number
+  outside: number
 }
 
-export type Screen = 'home' | 'scan' | 'report' | 'reports' | 'ask'
+/** A saved report, opened. */
+export interface SavedReport extends Analysis, ReportSummary {}
+
+export interface User {
+  id: number
+  email: string
+  name: string
+}

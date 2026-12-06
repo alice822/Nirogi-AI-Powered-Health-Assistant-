@@ -1,51 +1,30 @@
-import { useState } from 'react'
-import { Nav } from './components'
-import Ask from './screens/Ask'
-import Home from './screens/Home'
-import Report from './screens/Report'
-import Reports from './screens/Reports'
-import Scan from './screens/Scan'
-import { deleteAllReports, deleteReport, loadReports, saveReport } from './storage'
-import type { Analysis, SavedReport, Screen } from './types'
+import { Route, Routes } from 'react-router-dom'
+import Ask from './pages/Ask'
+import AddReport from './pages/AddReport'
+import AuthPage from './pages/AuthPage'
+import Dashboard from './pages/Dashboard'
+import Landing from './pages/Landing'
+import ReportView from './pages/ReportView'
+import Reports from './pages/Reports'
+import Settings from './pages/Settings'
+import Workspace from './pages/Workspace'
 
 export default function App() {
-  const [screen, setScreen] = useState<Screen>('home')
-  const [current, setCurrent] = useState<Analysis | SavedReport | null>(null)
-  const [saved, setSaved] = useState<SavedReport[]>(() => loadReports())
-
-  const refresh = () => setSaved(loadReports())
-  const go = (s: Screen) => { window.scrollTo(0, 0); setScreen(s) }
-  const open = (a: Analysis | SavedReport) => { setCurrent(a); go('report') }
-  const isSaved = current !== null && 'id' in current
-
   return (
-    <div className="app">
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        {screen === 'home' && (
-          <Home recent={saved} onScan={() => go('scan')} onAsk={() => go('ask')} onOpen={open} />
-        )}
-        {screen === 'scan' && <Scan onBack={() => go('home')} onDone={open} />}
-        {screen === 'report' && current && (
-          <Report
-            analysis={current}
-            isSaved={isSaved}
-            onBack={() => go(isSaved ? 'reports' : 'home')}
-            onSave={() => { setCurrent(saveReport(current)); refresh() }}
-            onDelete={() => { if ('id' in current) deleteReport(current.id); refresh(); go('reports') }}
-            onAnother={() => go('scan')}
-          />
-        )}
-        {screen === 'reports' && (
-          <Reports
-            reports={saved}
-            onOpen={open}
-            onScan={() => go('scan')}
-            onDeleteAll={() => { deleteAllReports(); refresh() }}
-          />
-        )}
-        {screen === 'ask' && <Ask />}
-      </main>
-      <Nav screen={screen} go={go} />
-    </div>
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/login" element={<AuthPage mode="login" />} />
+      <Route path="/signup" element={<AuthPage mode="signup" />} />
+      <Route path="/app" element={<Workspace />}>
+        <Route index element={<Dashboard />} />
+        <Route path="add" element={<AddReport />} />
+        <Route path="report/new" element={<ReportView />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="reports/:id" element={<ReportView />} />
+        <Route path="ask" element={<Ask />} />
+        <Route path="settings" element={<Settings />} />
+      </Route>
+      <Route path="*" element={<Landing />} />
+    </Routes>
   )
 }

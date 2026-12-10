@@ -4,8 +4,11 @@ from pathlib import Path
 
 API_DIR = Path(__file__).resolve().parents[1]
 
-# Where the database and the development key live. Git-ignored.
+# Where the development encryption key lives. Git-ignored.
 DATA_DIR = Path(os.environ.get("NIROGI_DATA_DIR", API_DIR / "data"))
+
+# PostgreSQL. Locally: a database called "nirogi" on this machine.
+DATABASE_URL = os.environ.get("NIROGI_DATABASE_URL", "postgresql+psycopg:///nirogi")
 ENV = os.environ.get("NIROGI_ENV", "development")
 IS_PRODUCTION = ENV == "production"
 

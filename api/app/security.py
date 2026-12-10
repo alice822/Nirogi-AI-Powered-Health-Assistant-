@@ -63,6 +63,7 @@ def _fernet() -> Fernet:
     # Development only: create a local key file once and reuse it.
     key_path = DATA_DIR / "dev.key"
     if not key_path.exists():
+        key_path.parent.mkdir(parents=True, exist_ok=True)
         key_path.write_bytes(Fernet.generate_key())
         key_path.chmod(stat.S_IRUSR | stat.S_IWUSR)
     return Fernet(key_path.read_bytes())

@@ -1,18 +1,21 @@
 import os
 import tempfile
 
-# Use a throwaway data folder so tests never touch real data. Must run before the app is imported.
+# Tests use their own database and key folder, never real data. Must run before the app is imported.
 os.environ["NIROGI_DATA_DIR"] = tempfile.mkdtemp(prefix="nirogi-test-")
+os.environ["NIROGI_DATABASE_URL"] = os.environ.get("NIROGI_TEST_DATABASE_URL", "postgresql+psycopg:///nirogi_test")
 
 import itertools  # noqa: E402
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app.db import init_db  # noqa: E402
+from app.db import Base, engine  # noqa: E402
 from app.main import app  # noqa: E402
 
-init_db()
+# Start every test run from empty tables.
+Base.metadata.drop_all(engine)
+Base.metadata.create_all(engine)
 _counter = itertools.count(1)
 
 

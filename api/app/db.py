@@ -3,14 +3,9 @@ from collections.abc import Iterator
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-from .config import DATA_DIR
+from .config import DATABASE_URL
 
-DATA_DIR.mkdir(parents=True, exist_ok=True)
-
-engine = create_engine(
-    f"sqlite:///{DATA_DIR / 'nirogi.db'}",
-    connect_args={"check_same_thread": False},
-)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 
@@ -26,7 +21,6 @@ def get_db() -> Iterator[Session]:
         db.close()
 
 
-def init_db() -> None:
-    from . import models  # noqa: F401  (registers the tables)
-
-    Base.metadata.create_all(engine)
+def load_models() -> None:
+    """Import the models so their tables are registered on Base.metadata."""
+    from . import models  # noqa: F401

@@ -25,6 +25,11 @@ router = APIRouter(tags=["reports"])
 @router.post("/reports/analyze")
 def analyze_report(file: UploadFile = File(...), user: User = Depends(current_user)) -> dict:
     """Read lab results from an uploaded report. The file is processed in memory and not stored."""
+    return analyze_upload(file)
+
+
+def analyze_upload(file: UploadFile) -> dict:
+    """Read an uploaded file into an analysis dict. Raises HTTPException for bad files."""
     data = file.file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "That file is too large. The limit is 10 MB.")
@@ -145,19 +150,23 @@ account = APIRouter(prefix="/account", tags=["account"])
 
 @account.get("/export")
 def export_data(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    from .models import ConversationRow
+
     rows = db.scalars(select(ReportRow).where(ReportRow.user_id == user.id)).all()
+    chats = db.scalars(select(ConversationRow).where(ConversationRow.user_id == user.id)).all()
     return {
         "account": {"email": user.email, "name": user.name, "created_at": user.created_at.isoformat() + "Z"},
         "reports": [_item(r, full=True) for r in rows],
+        "chats": [{"id": c.id, **decrypt_json(c.payload)} for c in chats],
     }
 
 
 @account.delete("", status_code=204)
 def delete_account(user: User = Depends(current_user), db: Session = Depends(get_db)) -> Response:
     """Permanently delete the account, its sessions and every saved report."""
-    from .models import SessionRow
+    from .models import ConversationRow, SessionRow
 
-    for model in (ReportRow, SessionRow):
+    for model in (ReportRow, ConversationRow, SessionRow):
         for row in db.scalars(select(model).where(model.user_id == user.id)).all():
             db.delete(row)
     db.delete(user)

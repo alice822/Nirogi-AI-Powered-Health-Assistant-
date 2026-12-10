@@ -26,3 +26,25 @@ def _index() -> dict[str, str]:
 def explain(test_name: str) -> str | None:
     """Return what the test measures, or None if it is not in the glossary."""
     return _index().get(_key(test_name))
+
+
+@lru_cache(maxsize=1)
+def _entries() -> list[dict]:
+    return json.loads(GLOSSARY_PATH.read_text(encoding="utf-8"))["tests"]
+
+
+def find_tests(text: str) -> list[dict]:
+    """Find glossary tests named in free text, e.g. 'what is my HbA1c?'.
+
+    Matches whole words, case-insensitively, against every alias. Returns each
+    entry once: {"name": first alias, "names": [...], "what": "..."}.
+    """
+    found = []
+    lowered = text.lower()
+    for entry in _entries():
+        for alias in sorted(entry["names"], key=len, reverse=True):
+            pattern = r"(?<![a-z0-9])" + re.escape(alias.lower()) + r"(?![a-z0-9])"
+            if re.search(pattern, lowered):
+                found.append({"name": entry["names"][0], "names": entry["names"], "what": entry["what"]})
+                break
+    return found

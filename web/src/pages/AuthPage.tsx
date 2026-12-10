@@ -13,7 +13,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const [busy, setBusy] = useState(false)
   const isSignup = mode === 'signup'
 
-  if (user) return <Navigate to="/app" replace />
+  if (user) return <Navigate to="/" replace />
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -22,7 +22,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
     try {
       if (isSignup) await signup(email, name, password)
       else await login(email, password)
-      navigate('/app', { replace: true })
+      navigate('/', { replace: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.')
     } finally {
@@ -32,20 +32,12 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
   return (
     <div className="auth-page">
-      <aside className="auth-side dark">
-        <Link to="/" className="logo"><Logo color="#8ee0c8" />Nirogi</Link>
-        <div>
-          <h2>Your reports, in words you understand.</h2>
-          <p>Nirogi explains your lab results, shows where each one came from, and never guesses.</p>
-        </div>
-        <p className="small" style={{ color: 'rgba(255,255,255,.7)' }}>Early access. Not medical advice.</p>
-      </aside>
-
       <main className="auth-main">
         <div className="auth-card">
+          <Link to="/" className="logo auth-logo"><Logo size={30} />Nirogi</Link>
           <h1>{isSignup ? 'Create your account' : 'Welcome back'}</h1>
           <p className="muted" style={{ marginTop: 8 }}>
-            {isSignup ? 'Free during early access.' : 'Sign in to open your workspace.'}
+            {isSignup ? 'Save your chats and reports, and come back to them any time.' : 'Log in to see your saved chats and reports.'}
           </p>
 
           <form onSubmit={submit}>
@@ -78,7 +70,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               {isSignup ? 'Sign in' : 'Create an account'}
             </Link>
           </p>
-          <p className="center small" style={{ marginTop: 14 }}><Link to="/" className="muted">Back to the website</Link></p>
+          <p className="center small" style={{ marginTop: 14 }}><Link to="/" className="muted">Continue without an account</Link></p>
         </div>
       </main>
     </div>

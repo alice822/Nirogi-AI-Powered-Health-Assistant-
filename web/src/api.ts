@@ -1,4 +1,4 @@
-import type { Analysis, ReportSummary, SavedReport, User } from './types'
+import type { Analysis, Chat, ChatMessage, ChatSummary, ReportSummary, SavedReport, User } from './types'
 
 export class ApiError extends Error {
   status: number
@@ -51,6 +51,26 @@ export const api = {
   listReports: () => request<ReportSummary[]>('/reports'),
   getReport: (id: string) => request<SavedReport>(`/reports/${id}`),
   deleteReport: (id: string) => request<void>(`/reports/${id}`, { method: 'DELETE' }),
+
+  listChats: () => request<ChatSummary[]>('/chats'),
+  createChat: () => request<Chat>('/chats', { method: 'POST' }),
+  getChat: (id: string) => request<Chat>(`/chats/${id}`),
+  deleteChat: (id: string) => request<void>(`/chats/${id}`, { method: 'DELETE' }),
+  sendMessage: (id: string, text: string) =>
+    request<{ messages: ChatMessage[] }>(`/chats/${id}/messages`, json({ text })),
+  attachReport: (id: string, file: File) => {
+    const body = new FormData()
+    body.append('file', file)
+    return request<{ messages: ChatMessage[] }>(`/chats/${id}/attach`, { method: 'POST', body })
+  },
+
+  guestMessage: (text: string, report?: Analysis) =>
+    request<{ messages: ChatMessage[] }>('/guest/messages', json({ text, report })),
+  guestAttach: (file: File) => {
+    const body = new FormData()
+    body.append('file', file)
+    return request<{ messages: ChatMessage[] }>('/guest/attach', { method: 'POST', body })
+  },
 
   exportData: () => request<unknown>('/account/export'),
   deleteAccount: () => request<void>('/account', { method: 'DELETE' }),

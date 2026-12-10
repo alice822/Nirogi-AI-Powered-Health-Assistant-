@@ -29,15 +29,15 @@ export default function Reports() {
       {reports && reports.length === 0 && (
         <div className="card" style={{ marginTop: 20 }}>
           <h2>You have not saved any reports yet</h2>
-          <p className="muted" style={{ marginTop: 6 }}>After you read a report, choose “Save to my reports” to keep it here.</p>
-          <Link to="/app/add" className="btn primary" style={{ marginTop: 16 }}>Add a report</Link>
+          <p className="muted" style={{ marginTop: 6 }}>When a report is in a chat, choose “Save to my reports” on it to keep it here.</p>
+          <Link to="/" className="btn primary" style={{ marginTop: 16 }}>Go to chat</Link>
         </div>
       )}
 
       <div className="list" style={{ marginTop: 20 }}>
         {reports?.map((r) => (
           <div key={r.id} className="item">
-            <Link to={`/app/reports/${r.id}`} style={{ flex: 1, textDecoration: 'none', minWidth: 0 }}>
+            <Link to={`/reports/${r.id}`} style={{ flex: 1, textDecoration: 'none', minWidth: 0 }}>
               <div className="t">{r.filename}</div>
               <div className="m">Saved {formatDate(r.savedAt)} · {r.total} results</div>
             </Link>

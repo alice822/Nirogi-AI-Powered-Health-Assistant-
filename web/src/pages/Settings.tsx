@@ -46,14 +46,14 @@ export default function Settings() {
 
       <section className="settings-section">
         <h2>Download your data</h2>
-        <p className="muted">Get a copy of your account details and every saved report as a file.</p>
+        <p className="muted">Get a copy of your account details, every chat and every saved report as a file.</p>
         <div className="row"><button className="btn" disabled={busy} onClick={exportData}><Download size={20} />Download my data</button></div>
       </section>
 
       <section className="settings-section danger">
         <h2>Delete my account</h2>
         <p className="muted">
-          This permanently deletes your account and every saved report. It cannot be undone. Download your data first if
+          This permanently deletes your account, every chat and every saved report. It cannot be undone. Download your data first if
           you want a copy.
         </p>
         <div className="field">

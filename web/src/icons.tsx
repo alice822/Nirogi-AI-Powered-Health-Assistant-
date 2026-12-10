@@ -33,3 +33,10 @@ export const Question = ({ size }: P) => <Icon size={size}><circle cx="12" cy="1
 export const Trash = ({ size }: P) => <Icon size={size}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>
 export const Download = ({ size }: P) => <Icon size={size}><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></Icon>
 export const Logout = ({ size }: P) => <Icon size={size}><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9" /></Icon>
+export const Send = ({ size }: P) => <Icon size={size} stroke={2.4}><path d="M12 19V5M6 11l6-6 6 6" /></Icon>
+export const Clip = ({ size }: P) => <Icon size={size}><path d="M20 11.5 12.2 19.3a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" /></Icon>
+export const Pencil = ({ size }: P) => <Icon size={size}><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></Icon>
+export const FileIcon = ({ size }: P) => <Icon size={size}><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /></Icon>
+export const Alert = ({ size }: P) => <Icon size={size}><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17h.01" /></Icon>
+export const Clock = ({ size }: P) => <Icon size={size}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>
+export const Arrow = ({ size }: P) => <Icon size={size}><path d="M5 12h14M13 6l6 6-6 6" /></Icon>

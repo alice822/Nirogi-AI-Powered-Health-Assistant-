@@ -37,3 +37,27 @@ export interface User {
   email: string
   name: string
 }
+
+export interface ChatMessage {
+  id: string
+  role: 'user' | 'assistant'
+  text: string
+  createdAt?: string
+  kind?: 'text' | 'report' | 'emergency' | 'medication' | 'diagnosis'
+  sources?: string[]
+  attachment?: { filename: string }
+  report?: Analysis
+  pending?: boolean
+}
+
+export interface ChatSummary {
+  id: string
+  title: string
+  updatedAt: string
+}
+
+export interface Chat {
+  id: string
+  title: string
+  messages: ChatMessage[]
+}

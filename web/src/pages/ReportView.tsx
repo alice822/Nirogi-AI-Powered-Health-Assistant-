@@ -33,11 +33,11 @@ export default function ReportView() {
     return (
       <div className="page">
         <div className="callout warn">This report is no longer open. Reports are only kept if you save them.</div>
-        <Link to="/app/add" className="btn primary" style={{ marginTop: 16 }}>Add a report</Link>
+        <Link to="/" className="btn primary" style={{ marginTop: 16 }}>Back to chat</Link>
       </div>
     )
   }
-  if (loadError) return <div className="page"><div className="callout error">{loadError}</div><Link to="/app/reports" className="back">Back to my reports</Link></div>
+  if (loadError) return <div className="page"><div className="callout error">{loadError}</div><Link to="/reports" className="back">Back to my reports</Link></div>
   if (!loaded) return <div className="page" style={{ paddingTop: 60, display: 'grid', placeItems: 'center' }}><div className="spinner" role="status" aria-label="Loading" /></div>
 
   return (
@@ -50,13 +50,13 @@ export default function ReportView() {
         setBusy(true); setActionError(null)
         try {
           const s = await api.saveReport(loaded.analysis)
-          navigate(`/app/reports/${s.id}`, { replace: true })
+          navigate(`/reports/${s.id}`, { replace: true })
         } catch (e) { setActionError(e instanceof Error ? e.message : 'Could not save.') } finally { setBusy(false) }
       }}
       onDelete={async () => {
         if (!loaded.saved || !window.confirm('Delete this saved report? This cannot be undone.')) return
         setBusy(true); setActionError(null)
-        try { await api.deleteReport(loaded.saved.id); navigate('/app/reports', { replace: true }) }
+        try { await api.deleteReport(loaded.saved.id); navigate('/reports', { replace: true }) }
         catch (e) { setActionError(e instanceof Error ? e.message : 'Could not delete.'); setBusy(false) }
       }}
     />
@@ -93,7 +93,7 @@ function Body({ analysis, saved, busy, error, onSave, onDelete }: {
 
   const head = (
     <>
-      <Link to={saved ? '/app/reports' : '/app/add'} className="back"><Back size={20} />{saved ? 'My reports' : 'Add another'}</Link>
+      <Link to={saved ? '/reports' : '/'} className="back"><Back size={20} />{saved ? 'My reports' : 'Back to chat'}</Link>
       <h1 style={{ overflowWrap: 'anywhere' }}>{analysis.filename}</h1>
       {saved && <p className="sub small">Saved {formatDate(saved.savedAt)}</p>}
     </>
@@ -107,7 +107,7 @@ function Body({ analysis, saved, busy, error, onSave, onDelete }: {
           Reading photos and scans is not ready yet, so nothing has been guessed from this file. Please upload the PDF
           version of your report, or ask your lab for one.
         </div>
-        <Link to="/app/add" className="btn primary" style={{ marginTop: 16 }}>Try another file</Link>
+        <Link to="/" className="btn primary" style={{ marginTop: 16 }}>Back to chat</Link>
       </div>
     )
   }

@@ -1,30 +1,33 @@
-import { Route, Routes } from 'react-router-dom'
-import Ask from './pages/Ask'
-import AddReport from './pages/AddReport'
+import type { ReactNode } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { useAuth } from './auth'
+import ChatPage from './chat/ChatPage'
+import Shell from './chat/Shell'
 import AuthPage from './pages/AuthPage'
-import Dashboard from './pages/Dashboard'
-import Landing from './pages/Landing'
 import ReportView from './pages/ReportView'
 import Reports from './pages/Reports'
 import Settings from './pages/Settings'
-import Workspace from './pages/Workspace'
+
+/** Pages that only make sense with an account. Guests are sent to sign in. */
+function Private({ children }: { children: ReactNode }) {
+  const { user } = useAuth()
+  if (user === undefined) return null
+  return user ? children : <Navigate to="/login" replace />
+}
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<AuthPage mode="login" />} />
       <Route path="/signup" element={<AuthPage mode="signup" />} />
-      <Route path="/app" element={<Workspace />}>
-        <Route index element={<Dashboard />} />
-        <Route path="add" element={<AddReport />} />
-        <Route path="report/new" element={<ReportView />} />
-        <Route path="reports" element={<Reports />} />
-        <Route path="reports/:id" element={<ReportView />} />
-        <Route path="ask" element={<Ask />} />
-        <Route path="settings" element={<Settings />} />
+      <Route path="/" element={<Shell />}>
+        <Route index element={<ChatPage />} />
+        <Route path="c/:id" element={<Private><ChatPage /></Private>} />
+        <Route path="reports" element={<Private><Reports /></Private>} />
+        <Route path="reports/:id" element={<Private><ReportView /></Private>} />
+        <Route path="settings" element={<Private><Settings /></Private>} />
       </Route>
-      <Route path="*" element={<Landing />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

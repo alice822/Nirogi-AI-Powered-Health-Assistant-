@@ -4,6 +4,8 @@ An AI personal health companion that helps ordinary people understand their medi
 
 **Nirogi explains medical information. It does not diagnose, prescribe, or replace a doctor.**
 
+How it is built, why, and what comes next: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Layout
 
 | Folder | Purpose |
@@ -12,15 +14,26 @@ An AI personal health companion that helps ordinary people understand their medi
 | `pipeline/` | Extraction, analysis, explanation, and safety checks. |
 | `api/` | FastAPI backend. |
 | `web/` | React + TypeScript web app (mobile-first). |
-| `glossary/` | Reviewed plain-language explanations for common lab tests. |
+| `glossary/` | Plain-language explanations for common lab tests (draft, needs clinician review). |
+| `agent/` | The agent: safety guard, tools and planner. |
+| `docs/` | Architecture and design notes. |
 
 ## Run the API
 
+The API uses PostgreSQL. Locally it expects a database called `nirogi` on this machine
+(override with `NIROGI_DATABASE_URL`, e.g. `postgresql+psycopg://user:pass@host/nirogi`).
+
 ```bash
+createdb nirogi            # once
+createdb nirogi_test       # once, used by the tests
 cd api
 source .venv/bin/activate
+alembic upgrade head       # create or update the tables; run after every pull
 uvicorn app.main:app --reload
 ```
+
+Changing a model in `app/models.py`? Create a migration with
+`alembic revision --autogenerate -m "what changed"`, check the generated file in `migrations/versions/`, then `alembic upgrade head`.
 
 Health check: http://127.0.0.1:8000/health
 
@@ -37,14 +50,14 @@ Open http://localhost:5173. The web app calls the API through a dev proxy (`/api
 
 What works now:
 
-- **Public website** at `/`: product story, how it works, features, safety and privacy, FAQ.
 - **Accounts** (`/signup`, `/login`): email and password. Passwords are stored as scrypt hashes; the session is an HttpOnly cookie.
-- **Workspace** at `/app` (sign-in required): dashboard, add a report, my reports, report detail, settings.
+- **Chat** at `/`, laid out like ChatGPT. Anyone can ask questions or attach a report without an account; those guest chats are not saved. After logging in, chats appear in the sidebar and are saved to the account, encrypted. Also: my reports, report detail, settings (sign-in required).
+- **The agent** (`agent/`): a safety check runs first on every message (emergencies, medicine changes and diagnosis requests get a fixed safe reply), then a rule-based planner picks a tool (find a result, summarise, glossary, doctor questions). No language model yet; `agent/core.py:respond` is where one plugs in.
 - **Reading a report:** upload a digital lab PDF and see each result with the lab's own range, a plain-language "what is this test" line, the source line it was read from, questions to ask your doctor, and a slow read-aloud.
 - **Saving:** only if the user chooses. Saved reports are encrypted at rest (Fernet) and tied to the account. Settings can export or permanently delete everything. The uploaded file itself is never stored.
 - Not built yet: photos and scans (OCR), voice questions, trends, family sharing, Google sign-in.
 
-Local data (`api/data/nirogi.db`, `api/data/dev.key`) is git-ignored. In production set `NIROGI_ENV=production` and `NIROGI_DATA_KEY` (a Fernet key); the dev key file is only for local use.
+The local dev key (`api/data/dev.key`) is git-ignored. In production set `NIROGI_ENV=production` and `NIROGI_DATA_KEY` (a Fernet key); the dev key file is only for local use.
 
 The "what is this test" text comes from `glossary/tests.json`. It is a **draft that needs clinician review** before any public release.
 

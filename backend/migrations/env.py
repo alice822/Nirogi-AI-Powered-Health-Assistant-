@@ -20,7 +20,7 @@ if config.config_file_name is not None:
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root, for the pipeline package
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # backend root, for the agent and pipeline packages
 
 from app.config import DATABASE_URL  # noqa: E402
 from app.db import Base, load_models  # noqa: E402

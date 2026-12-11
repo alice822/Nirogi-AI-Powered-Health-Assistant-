@@ -8,7 +8,7 @@ from pipeline.analysis import compute_status
 from pipeline.parse_rows import find_range, parse_rows
 from pipeline.pdf_extract import extract_pdf
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 
 
 def rows(*lines):

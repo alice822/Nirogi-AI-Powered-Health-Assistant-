@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 # Make the repo root importable so the API can use the pipeline package.
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from . import auth, chats, guest, reports  # noqa: E402
 from .db import load_models  # noqa: E402

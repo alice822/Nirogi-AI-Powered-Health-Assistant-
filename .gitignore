@@ -13,7 +13,7 @@ dist/
 .env.*
 *.db
 *.sqlite3
-data/
+backend/data/
 eval/private/
 # Photo-style copies are large and regenerable (python eval/generate_synthetic.py)
 eval/samples/images/

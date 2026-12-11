@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .pdf_extract import extract_pdf
 
-REPO = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parents[2]
 EVAL = REPO / "eval"
 PRED_DIR = EVAL / "predictions" / "pdf"
 

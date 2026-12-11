@@ -6,7 +6,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-GLOSSARY_PATH = Path(__file__).resolve().parent.parent / "glossary" / "tests.json"
+GLOSSARY_PATH = Path(__file__).resolve().parents[2] / "data" / "glossary" / "tests.json"
 
 
 def _key(name: str) -> str:

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-SAMPLE = Path(__file__).resolve().parents[2] / "eval" / "samples" / "pdf" / "r01_cbc_table.pdf"
+SAMPLE = Path(__file__).resolve().parents[3] / "eval" / "samples" / "pdf" / "r01_cbc_table.pdf"
 
 
 def analyze(c, name="r.pdf", data=None, ctype="application/pdf"):

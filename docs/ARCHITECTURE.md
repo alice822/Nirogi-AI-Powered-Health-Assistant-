@@ -92,8 +92,8 @@ Nirogi uses **one planner agent with tools**, not several agents talking to each
 
 | Role | Implementation | Uses the model? |
 |---|---|---|
-| Report reader | `pipeline/` PDF parser; OCR + confirm screen | No |
-| Safety guard | `agent/safety.py` before; output check after | No |
+| Report reader | `backend/pipeline/` PDF parser; OCR + confirm screen | No |
+| Safety guard | `backend/agent/safety.py` before; output check after | No |
 | Planner | Model with tool calling; rule-based fallback **(built)** | Yes |
 | Explainer | Model writes the answer from tool results | Yes |
 | Doctor prep | `doctor_questions` tool + model wording | Partly |
@@ -105,7 +105,7 @@ Tools are plain Python functions with typed inputs and outputs, tested on their 
 | Tool | Input | Output | Status |
 |---|---|---|---|
 | `find_result` | test name or alias, report | matching result(s) with source line | built |
-| `compare_range` | value, printed range | `low` / `in_range` / `high` / `unknown` | built (`pipeline/analysis.py`) |
+| `compare_range` | value, printed range | `low` / `in_range` / `high` / `unknown` | built (`backend/pipeline/analysis.py`) |
 | `explain_test` | test name | glossary text, or "not in glossary" | built |
 | `summarize_report` | report | counts and out-of-range list | built |
 | `doctor_questions` | report | up to 5 questions | built |
@@ -190,12 +190,14 @@ Stage 1 keeps it to **one service**: no separate workers and no Redis. Rate limi
 
 | Folder | Contents |
 |---|---|
-| `agent/` | Safety guard, tools, planner **(built, rule-based)**; model provider and output check (planned) |
-| `pipeline/` | Report reading, range comparison, glossary lookup **(built)** |
-| `api/` | FastAPI app, models, Alembic migrations, tests **(built)** |
-| `web/` | React app: dashboard layout, chat, reports, settings **(built)** |
+| `backend/agent/` | Safety guard, tools, planner **(built, rule-based)**; model provider and output check (planned) |
+| `backend/pipeline/` | Report reading, range comparison, glossary lookup **(built)** |
+| `backend/app/` | FastAPI app and models **(built)** |
+| `backend/migrations/`, `backend/tests/` | Alembic migrations; tests for app, agent and pipeline **(built)** |
+| `backend/ml/` | Model training: scripts, datasets, saved models **(planned, Phase 1b)** |
+| `frontend/` | React app: dashboard layout, chat, reports, settings **(built)** |
 | `eval/` | Synthetic reports, ground truth, scorer **(built)** |
-| `glossary/` | Plain-language test explanations (draft, needs clinician review) |
+| `data/glossary/` | Plain-language test explanations (draft, needs clinician review) |
 | `docs/` | This document and future design notes |
 
 ---
@@ -206,14 +208,14 @@ Stage 1 keeps it to **one service**: no separate workers and no Redis. Rate limi
 
 Decided 10 December 2026. SQLite was used during early development, but it is a local file: it cannot be shared by several servers, it locks on writes, and it is easily lost on redeploys.
 
-- All schema changes go through **Alembic** migrations (`api/migrations/`) **(built)**.
+- All schema changes go through **Alembic** migrations (`backend/migrations/`) **(built)**.
 - Tests use a separate `nirogi_test` database, reset on every run **(built)**.
 - Connection comes from `NIROGI_DATABASE_URL`.
 
 ### 7.2 Encryption
 
 - Sensitive fields are encrypted by the app with Fernet before they reach the database **(built)**. A stolen database copy alone reveals nothing readable.
-- The key comes from `NIROGI_DATA_KEY` in production and is never stored next to the database. In development it is in `api/data/dev.key` (git-ignored).
+- The key comes from `NIROGI_DATA_KEY` in production and is never stored next to the database. In development it is in `backend/data/dev.key` (git-ignored).
 - Passwords: scrypt hashes. Session tokens: stored only as SHA-256 hashes **(built)**.
 
 ### 7.3 Schema v2

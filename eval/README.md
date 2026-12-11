@@ -34,16 +34,16 @@ Run from the repo root.
 
 ```bash
 # regenerate samples and ground truth
-api/.venv/bin/python eval/generate_synthetic.py
+backend/.venv/bin/python eval/generate_synthetic.py
 
 # score an extractor (one <id>.json per report in the directory)
-api/.venv/bin/python eval/score.py --pred path/to/predictions --show-misses
+backend/.venv/bin/python eval/score.py --pred path/to/predictions --show-misses
 
 # sanity-check the scorer itself (truth vs truth should be 100%)
-api/.venv/bin/python eval/score.py --oracle
+backend/.venv/bin/python eval/score.py --oracle
 
 # tests
-cd eval && ../api/.venv/bin/python -m pytest -q
+cd eval && ../backend/.venv/bin/python -m pytest -q
 ```
 
 ## Prediction format
